@@ -8,28 +8,27 @@
 | Integrante | Mateo Alejandro Sánchez Buitrago | [NiupiMateo](https://github.com/NiupiMateo) |
 | Docente | Luis Carlos Galvis Espitia | |
 
-## Introducción
+## Demo
 
-Pan de la Casa es una panadería de barrio con una sede. Hoy recibe los pedidos en el mostrador y por teléfono, y los fines de semana la demanda se triplica y la fila crece. No tiene personal de sistemas y puede gastar como máximo USD 150 al mes en la nube.
+El MVP permite consultar el catálogo, hacer pedidos para recoger y seguir su estado. El personal atiende los pedidos desde un panel con acceso por roles y gestiona el catálogo, el inventario y los reportes de ventas.
 
-En este proyecto actuamos como su equipo de arquitectura. Diseñamos una plataforma de pedidos para recoger en Microsoft Azure y la desplegamos como un MVP desde GitHub Actions, sin pasos manuales. El cliente consulta el catálogo con fotos y precios, arma su pedido, elige la hora de recogida y después consulta en qué paso va. El personal entra a un panel con su propio usuario y, según su rol, atiende los pedidos, mantiene el catálogo y el inventario del día, revisa los reportes de ventas y lee los mensajes de los clientes.
+[Ver la portada](https://ca-panaderia-dev.ambitiousforest-9b0e1418.mexicocentral.azurecontainerapps.io) · [Abrir la tienda](https://ca-panaderia-dev.ambitiousforest-9b0e1418.mexicocentral.azurecontainerapps.io/pedir) · [Ver la documentación de la API](https://ca-panaderia-dev.ambitiousforest-9b0e1418.mexicocentral.azurecontainerapps.io/api/docs) · [Ver el pipeline en GitHub Actions](https://github.com/camilo-axm/pan-de-la-casa-cloud/actions)
 
-El repositorio reúne las seis partes que pide el proyecto.
+## Material de sustentación
 
-| Parte | Dónde está |
+| Material | Contenido |
 | --- | --- |
-| Diseño de alto nivel (HLD) con sus decisiones de arquitectura | [docs/arquitectura](docs/arquitectura) |
-| Diagramas de contexto, arquitectura cloud, red y seguridad, y pipeline | [docs/diagramas](docs/diagramas) |
-| Estimación de costos y optimizaciones FinOps | [docs/costos](docs/costos) |
-| Diseño del proceso de despliegue | [docs/despliegue](docs/despliegue) |
-| MVP, infraestructura en Terraform y workflows de GitHub Actions | `app`, `infra` y `.github/workflows` |
-| Presentación de la sustentación | [docs/sustentacion](docs/sustentacion) |
+| [Presentación interactiva](docs/sustentacion/presentacion-pan-de-la-casa.html) | Recorrido por el problema, la aplicación y su arquitectura en Azure. |
+| [Chalk talk de despliegue](docs/sustentacion/chalk-talk-despliegue.html) | Explicación visual del recorrido desde el pull request hasta el despliegue. |
+| [Presentación en PDF y PowerPoint](docs/sustentacion) | Versiones de las diapositivas para consultar o descargar. |
 
-El MVP está publicado en [ca-panaderia-dev.ambitiousforest-9b0e1418.mexicocentral.azurecontainerapps.io](https://ca-panaderia-dev.ambitiousforest-9b0e1418.mexicocentral.azurecontainerapps.io). Las secciones siguientes explican cómo ejecutarlo en un equipo, sus reglas de negocio, su arquitectura y su despliegue.
+Para usar las versiones interactivas, descarga los dos HTML desde GitHub, guárdalos en la misma carpeta y abre `presentacion-pan-de-la-casa.html` en tu navegador. La presentación carga el chalk talk desde esa carpeta. También puedes abrir `chalk-talk-despliegue.html` por separado.
 
-## Qué hace la aplicación
+## Contexto del proyecto
 
-Sitio web de la panadería con una página de inicio, una tienda para registrar pedidos para recoger y una consulta del estado del pedido. El personal entra a un panel aparte con su correo y contraseña. Desde ahí atiende los pedidos, administra el catálogo (precios, unidades, agotados y combos), consulta reportes por período y, en el caso del dueño, gestiona los usuarios y sus roles.
+Pan de la Casa es una panadería de barrio con una sola sede. Recibe pedidos en el mostrador y por teléfono. Los fines de semana la demanda se triplica y aumenta el tiempo de espera. El proyecto propone una plataforma de pedidos en Microsoft Azure con un presupuesto mensual de hasta USD 150.
+
+El código y los recursos del MVP están en [app](app), [infra](infra) y [.github/workflows](.github/workflows). Los enlaces a la arquitectura, los costos, los diagramas y las pruebas están en [Documentación](#documentación).
 
 ## Ejecutar en Windows
 
@@ -137,7 +136,7 @@ Las pruebas manuales de la API con Postman, con sus capturas, están en [docs/pr
 
 ## Arquitectura y despliegue en Azure
 
-La aplicación es un solo contenedor con FastAPI que sirve el sitio y la API. Corre en Azure Container Apps, guarda los datos en Azure Cosmos DB for MongoDB, lee sus secretos de Key Vault y envía los logs a Log Analytics. Toda la infraestructura está en Terraform, dentro de `infra/`.
+La aplicación es un solo contenedor con FastAPI que sirve el sitio y la API. Corre en Azure Container Apps, guarda los datos en Azure Cosmos DB for MongoDB, envía los logs a Log Analytics y usa secretos de la Container App en dev. El diseño de prod contempla leerlos de Key Vault mediante identidad administrada. Toda la infraestructura está en Terraform, dentro de `infra/`.
 
 | Carpeta | Qué contiene |
 | --- | --- |
@@ -186,4 +185,3 @@ python scripts/prueba_carga.py https://ca-panaderia-dev.ambitiousforest-9b0e1418
 | Diseño del proceso de despliegue | [docs/despliegue](docs/despliegue) |
 | Requisitos y casos de uso | [docs/requirements/requirements.md](docs/requirements/requirements.md) |
 | Pruebas de la API con Postman | [docs/pruebas/pruebas-api-postman.md](docs/pruebas/pruebas-api-postman.md) |
-| Presentación de la sustentación | [docs/sustentacion](docs/sustentacion) |
